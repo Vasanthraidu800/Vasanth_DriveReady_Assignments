@@ -1,0 +1,21 @@
+Name Collision Exercise Record
+
+Problem:
+A local file named random.py shadows Python's standard-library random module.
+The following code is the problematic client code:
+
+    import random
+    print(random.randint(1, 10))
+
+Typical resulting error when the local file is imported:
+
+AttributeError: module 'random' has no attribute 'randint'
+
+Why:
+Python can resolve the name `random` to the local random.py instead of the
+standard-library module. The local file only contains its demonstration print,
+so it has no randint function.
+
+Fix:
+Remove/rename the local random.py and delete the generated __pycache__ folder.
+The final main.py imports the real standard-library random module.
